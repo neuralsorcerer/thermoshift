@@ -69,6 +69,12 @@ one hour from the current logged state; they do not establish the long-run value
 of a replacement policy or real-world controller performance. See the
 [model reference](model.md) for its assumptions.
 
+## Citation
+
+If you use ThermoShift in your research, please cite the accompanying paper,
+[ThermoShift: Cooling Prediction and One-Step Policy Evaluation under Distribution Shift](https://arxiv.org/abs/2612.31877).
+Citation metadata is available in [CITATION.cff](https://github.com/neuralsorcerer/thermoshift/blob/main/CITATION.cff).
+
 ## Project resources
 
 The [repository README](https://github.com/neuralsorcerer/thermoshift/blob/main/README.md)

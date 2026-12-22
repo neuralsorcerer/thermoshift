@@ -18,6 +18,7 @@ Synthetic building-cooling trajectories with paired counterfactual outcomes for 
 [![CodeQL](https://github.com/neuralsorcerer/thermoshift/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/neuralsorcerer/thermoshift/actions/workflows/codeql.yml?query=branch%3Amain)
 [![Documentation](https://github.com/neuralsorcerer/thermoshift/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/neuralsorcerer/thermoshift/actions/workflows/docs.yml?query=branch%3Amain)
 [![License](https://img.shields.io/badge/License-MIT-3c60b1.svg?logo=opensourceinitiative&logoColor=white)](./LICENSE)
+[![arXiv:2612.31877](https://img.shields.io/badge/arXiv-2612.31877-b31b1b.svg?logo=arxiv)](https://arxiv.org/abs/2612.31877)
 
 </div>
 
@@ -613,6 +614,23 @@ scientific regression expectations and documentation maintenance. Report bugs or
 propose changes through the repository's
 [issue tracker](https://github.com/neuralsorcerer/thermoshift/issues), including the
 command, package/runtime versions, relevant configuration, and error output.
+
+## Citation
+
+If you use ThermoShift in your research, please cite the accompanying paper using
+the BibTeX below or the metadata in [CITATION.cff](CITATION.cff).
+
+```bibtex
+@misc{sarkar2026thermoshiftcoolingpredictiononestep,
+  title = {{ThermoShift}: Cooling Prediction and One-Step Policy Evaluation under Distribution Shift},
+  author = {Soumyadip Sarkar},
+  year = {2026},
+  eprint = {2612.31877},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  url = {https://arxiv.org/abs/2612.31877},
+}
+```
 
 ## License
 

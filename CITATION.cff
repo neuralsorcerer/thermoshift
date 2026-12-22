@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: Please cite the accompanying paper if you use ThermoShift in your research.
+type: software
+title: ThermoShift
+authors:
+  - given-names: Soumyadip
+    family-names: Sarkar
+    orcid: https://orcid.org/0000-0002-2377-9147
+repository-code: https://github.com/neuralsorcerer/thermoshift
+license: MIT
+preferred-citation:
+  type: generic
+  status: preprint
+  title: 'ThermoShift: Cooling Prediction and One-Step Policy Evaluation under Distribution Shift'
+  authors:
+    - given-names: Soumyadip
+      family-names: Sarkar
+      orcid: https://orcid.org/0000-0002-2377-9147
+  year: 2026
+  url: https://arxiv.org/abs/2612.31877
+  identifiers:
+    - type: other
+      value: 'arXiv:2612.31877'
