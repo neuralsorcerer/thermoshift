@@ -622,7 +622,7 @@ the BibTeX below or the metadata in [CITATION.cff](CITATION.cff).
 
 ```bibtex
 @misc{sarkar2026thermoshiftcoolingpredictiononestep,
-  title = {{ThermoShift}: Cooling Prediction and One-Step Policy Evaluation under Distribution Shift},
+  title = {ThermoShift: Cooling Prediction and One-Step Policy Evaluation under Distribution Shift},
   author = {Soumyadip Sarkar},
   year = {2026},
   eprint = {2612.31877},
