@@ -66,6 +66,23 @@ versions. `manifest.json` contains counts, sizes, and file checksums. The comple
 marker binds the manifest and release metadata. `validation.json` records the most
 recent saved validation status and its check scope.
 
+## Citation
+
+Please cite the accompanying paper if you use this dataset in your research.
+[ThermoShift: Cooling Prediction and One-Step Policy Evaluation under Distribution Shift](https://arxiv.org/abs/2612.31877)
+
+```bibtex
+@misc{sarkar2026thermoshiftcoolingpredictiononestep,
+  title = {ThermoShift: Cooling Prediction and One-Step Policy Evaluation under Distribution Shift},
+  author = {Soumyadip Sarkar},
+  year = {2026},
+  eprint = {2612.31877},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  url = {https://arxiv.org/abs/2612.31877},
+}
+```
+
 ## License
 
 The dataset is distributed under the MIT license included in `LICENSE`.

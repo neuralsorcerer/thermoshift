@@ -156,6 +156,8 @@ def test_hugging_face_local_loading_and_column_projection(tmp_path):
     initialize(tmp_path, Config(rows=16803, shard_buildings=33))
     generate(tmp_path, progress=None)
     card = (tmp_path / "README.md").read_text()
+    assert "](https://arxiv.org/abs/2612.31877)" in card
+    assert "@misc{sarkar2026thermoshiftcoolingpredictiononestep," in card
     metadata = yaml.safe_load(card.split("---")[1])
     assert [c["config_name"] for c in metadata["configs"]] == ["logged", "oracle"]
     for kind in ("logged", "oracle"):
