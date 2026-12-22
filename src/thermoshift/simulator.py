@@ -7,6 +7,7 @@
 """Vectorized one-zone, one-hour RC simulator with shared-noise potential outcomes."""
 
 from decimal import ROUND_HALF_EVEN, Context, Decimal, localcontext
+from numbers import Real
 
 import numpy as np
 import pyarrow as pa
@@ -27,10 +28,10 @@ def _thermal_input(value):
     if isinstance(value, np.ma.MaskedArray) and np.ma.is_masked(value):
         raise ValueError("thermal inputs must contain a real value at every position")
     array = np.asarray(value)
-    if array.dtype.kind in "cmM" or (
+    if array.dtype.kind not in "buifO" or (
         array.dtype.kind == "O"
         and any(
-            isinstance(item, (complex, np.complexfloating, np.datetime64, np.timedelta64))
+            not isinstance(item, (Real, Decimal, np.bool_)) or isinstance(item, np.timedelta64)
             for item in array.flat
         )
     ):

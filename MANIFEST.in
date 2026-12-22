@@ -1,4 +1,4 @@
-include LICENSE README.md CONTRIBUTING.md constraints.txt .pre-commit-config.yaml
+include LICENSE README.md CITATION.cff CONTRIBUTING.md constraints.txt .pre-commit-config.yaml
 include src/thermoshift/py.typed
 recursive-include src/thermoshift/resources *.md
 recursive-include docs *.md *.py *.txt

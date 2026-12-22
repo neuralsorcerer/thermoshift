@@ -146,9 +146,10 @@ A successful report contains `status="passed"`, `scope`, `fingerprint`,
 `split_profiles`, `replay`, validator provenance, and `seconds`. Full reports
 also contain the record-check list and replay reports contain the replay check.
 With `write_report=True` (the default), `validation.json` is written with
-`running`, then `passed`, `failed`, or `interrupted` status. `False` leaves that
-file unchanged. Failed checks raise `ValueError` after writing failure details
-when report writing is enabled.
+`running`, then `passed`, `failed`, or `interrupted` status. `False` preserves
+the existing report. Both modes require a writable lifecycle lock file. Failed
+checks raise `ValueError`. If saving failure details also fails, the exception
+includes the report-write error in a note.
 
 ## Read verified pairs
 

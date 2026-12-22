@@ -408,6 +408,7 @@ def _outcomes(config: Config, x: pa.Table, o: pa.Table) -> None:
         * np.where(array(x, "occupancy_count") > 0, 1, 0.1)[:, None]
         * cf["discomfort_c"] ** 2
     )
+    require(cf["reward"][expected_reward == 0] == 0, "nonzero reward without a penalty")
     close(cf["reward"], expected_reward, "reward equation fails")
     best = array(o, "oracle_action").astype(int)
     require((best >= 0) & (best < 3), "invalid oracle action")

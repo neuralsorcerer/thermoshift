@@ -138,6 +138,24 @@ def test_failed_validation_never_leaves_stale_success_unless_explicitly_readonly
         assert (release / "validation.json").read_bytes() == original_report
 
 
+def test_validation_report_write_failure_preserves_the_scan_error(release, monkeypatch):
+    import thermoshift.validation as module
+
+    validate(release)
+    (release / "README.md").write_text("corrupted metadata", encoding="utf-8")
+
+    def write_report(path, report):
+        if report["status"] == "failed":
+            raise OSError("disk full")
+        atomic_json(path, report)
+
+    monkeypatch.setattr(module, "atomic_json", write_report)
+    with pytest.raises(ValueError, match="metadata checksum") as failure:
+        validate(release)
+    assert "Could not save validation failure (disk full)" in failure.value.__notes__
+    assert read_json(release / "validation.json")["status"] == "running"
+
+
 def test_interrupted_validation_records_interruption(release, monkeypatch):
     import thermoshift.validation as module
 
@@ -391,7 +409,7 @@ def test_wellformed_but_wrong_release_metadata_is_rejected_without_hashes(releas
         validated_manifest(release, verify_hash=False)
 
 
-@pytest.mark.parametrize("change", ["stray", "missing"])
+@pytest.mark.parametrize("change", ["stray", "stray_uppercase", "missing"])
 def test_data_tree_must_hold_exactly_the_files_the_manifest_lists(release, change):
     # finalize() refuses to seal a release with unexpected files under data/, and
     # the reader has to make the same judgement about one it did not build: a file
@@ -400,11 +418,22 @@ def test_data_tree_must_hold_exactly_the_files_the_manifest_lists(release, chang
     # what is on disk.
     entry = read_json(release / "manifest.json")["files"][0]
     listed = release / entry["path"]
-    if change == "stray":
-        shutil.copyfile(listed, listed.parent / "part-00009999.parquet")
+    if change != "missing":
+        extension = ".parquet" if change == "stray" else ".PARQUET"
+        shutil.copyfile(listed, listed.parent / f"part-00009999{extension}")
     else:
         listed.unlink()
     with pytest.raises(ValueError, match="unexpected/missing Parquet file"):
+        validated_manifest(release, verify_hash=False)
+
+
+def test_data_tree_rejects_a_directory_at_a_parquet_path(release):
+    entry = read_json(release / "manifest.json")["files"][0]
+    listed = release / entry["path"]
+    listed.unlink()
+    listed.mkdir()
+
+    with pytest.raises(ValueError, match="expected a regular file"):
         validated_manifest(release, verify_hash=False)
 
 

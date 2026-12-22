@@ -36,7 +36,9 @@ def validate(
 
     Full validation checks record semantics and equations. Replay additionally
     regenerates each building with the initialized source and runtime. Set
-    write_report=False for a read-only scan. A failed check raises ValueError."""
+    write_report=False to preserve the existing report. The lease still
+    requires a writable lock file. A failed check raises ValueError.
+    """
     for name, value in (("full", full), ("write_report", write_report), ("replay", replay)):
         boolean(value, name)
     integer(batch_size, "batch_size", 1)
@@ -62,16 +64,19 @@ def _validate_locked(root, full=True, batch_size=65_536, write_report=True, repl
         report = _validate_contents_locked(root, full, batch_size, replay)
     except BaseException as error:
         if write_report:
-            atomic_json(
-                root / "validation.json",
-                {
-                    **status,
-                    "status": "failed" if isinstance(error, Exception) else "interrupted",
-                    "error_type": type(error).__name__,
-                    "error": str(error),
-                    "seconds": time.perf_counter() - started,
-                },
-            )
+            try:
+                atomic_json(
+                    root / "validation.json",
+                    {
+                        **status,
+                        "status": "failed" if isinstance(error, Exception) else "interrupted",
+                        "error_type": type(error).__name__,
+                        "error": str(error),
+                        "seconds": time.perf_counter() - started,
+                    },
+                )
+            except Exception as report_error:
+                BaseException.add_note(error, f"Could not save validation failure ({report_error})")
         raise
     report.update(
         {

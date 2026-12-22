@@ -197,6 +197,7 @@ def main() -> None:
         for name in (
             "pyproject.toml",
             "README.md",
+            "CITATION.cff",
             "CONTRIBUTING.md",
             "constraints.txt",
             "MANIFEST.in",

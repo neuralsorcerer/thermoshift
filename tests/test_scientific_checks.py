@@ -482,6 +482,7 @@ def test_negative_age_on_available_reading_is_rejected(release):
         ("cost", -1e-8, "negative counterfactual cost"),
         ("cost", 1e-8, "outage has electricity cost"),
         ("carbon_kg", 1e-8, "outage has grid emissions"),
+        ("reward", -1e-8, "nonzero reward without a penalty"),
     ],
 )
 def test_outage_accounting_cannot_hide_in_equation_tolerance(release, name, value, message):
@@ -490,7 +491,10 @@ def test_outage_accounting_cannot_hide_in_equation_tolerance(release, name, valu
             continue
         path = release / item["path"]
         x = pq.read_table(path)
-        outages = np.flatnonzero(~x["grid_available"].to_numpy())
+        outage = ~x["grid_available"].to_numpy()
+        if name == "reward":
+            outage &= x["y_discomfort_c"].to_numpy() == 0
+        outages = np.flatnonzero(outage)
         if not len(outages):
             continue
         index = outages[0]

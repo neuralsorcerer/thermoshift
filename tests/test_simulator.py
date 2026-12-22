@@ -71,17 +71,29 @@ def test_thermal_solution_reports_incompatible_shapes():
 @pytest.mark.parametrize(
     "temperature",
     [
+        "25",
+        b"25",
+        np.array(["25"], dtype=object),
+        np.array([(25.0,)], dtype=[("temperature", "f8")]),
         3 + 2j,
         np.complex128(3 + 2j),
         np.array([np.complex64(3 + 2j)], dtype=object),
         np.datetime64("NaT", "ns"),
         np.timedelta64(20, "D"),
         np.array([np.datetime64("2026", "ns")], dtype=object),
+        np.array([np.timedelta64(20, "D")], dtype=object),
+        {"temperature": 25},
     ],
 )
 def test_thermal_solution_rejects_nonnumeric_and_complex_dtypes(temperature):
     with pytest.raises(ValueError, match="real numbers"):
         thermal_step(temperature, 30, 2, 4, 3, 0)
+
+
+def test_thermal_solution_accepts_object_arrays_of_real_numbers():
+    temperatures = np.array([Decimal("20.25"), Fraction(41, 2)], dtype=object)
+    result = thermal_step(temperatures, 30, 2, 4, 3, 0)
+    np.testing.assert_array_equal(result, thermal_step([20.25, 20.5], 30, 2, 4, 3, 0))
 
 
 def test_thermal_solution_rejects_masked_values():

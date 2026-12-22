@@ -71,7 +71,8 @@ def dataset_parquet_paths(root: Path) -> set[str]:
             path = Path(parent, name)
             if is_redirected(path):
                 raise ValueError("symlinks and junctions are not allowed under data/")
-            if path.match("*.parquet"):
+            if name.casefold().endswith(".parquet"):
+                require_regular_file(path)
                 files.add(path.relative_to(root).as_posix())
     return files
 
